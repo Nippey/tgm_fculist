@@ -273,6 +273,7 @@ function initSlots() {
     const slotBoxElm = document.querySelector("#slots");
     const addSlotBtn = document.querySelector("#add_slot");
     const removeSlotBtn = document.querySelector("#remove_slot");
+    const resetSlotBtn = document.querySelector("#reset");
 
     function inputName() {
         document.fcuconfig.slots.names[document.fcuconfig.slots.active_idx] = accountNameElm.value;
@@ -313,6 +314,11 @@ function initSlots() {
         if (document.fcuconfig.slots.active_idx >= document.fcuconfig.slots.names.length) {
             document.querySelector("#slot_"+(document.fcuconfig.slots.names.length-1)+" input").click()
         }
+    }
+
+    function resetSlot() {
+        localStorage.removeItem('fcuconfig');
+        alert("Local Data removed!\nClose the page now or reload for a fresh start.\nIf you change anything on this page now, local data will automatically be restored.");
     }
 
     function selectSlot(e){
@@ -374,6 +380,7 @@ function initSlots() {
 
     addSlotBtn.addEventListener("click", addSlot);
     removeSlotBtn.addEventListener("click", removeSlot);
+    resetSlotBtn.addEventListener("click", resetSlot);
 }
 
 

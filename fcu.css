@@ -12,6 +12,24 @@
     /*background-color: lightgray;*/
 }
 
+.reset_container {
+  display: flex;
+  float:left;
+  flex-direction: column;
+  margin: 15px;
+  height: 100px; 
+  width: 20px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.reset_button {
+  margin: auto;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  background-color: lightcoral;
+}
+
 .range_container, .text_container {
   display: flex;
   flex-direction: column;
