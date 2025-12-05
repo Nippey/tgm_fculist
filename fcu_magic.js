@@ -285,7 +285,7 @@ function initSlots() {
     function addSlotElm(idx, active) {
         li = document.createElement('li');
         li.id = "slot_"+idx;
-        li.innerHTML = 'Slot '+(idx+1)+': <span class="name"> '+(document.fcuconfig.slots.names[idx]||'-')+' </span> &nbsp; <input type="button" data-slot="'+idx+'" value="activate"/>';
+        li.innerHTML = 'Acc: '+(idx+1)+': <span class="name"> '+(document.fcuconfig.slots.names[idx]||'-')+' </span> &nbsp; <input type="button" data-slot="'+idx+'" value="activate"/>';
         if (active) {
             li.classList.add("slot_active");
         }
@@ -317,6 +317,7 @@ function initSlots() {
     }
 
     function resetSlot() {
+        var l = localStorage.getItem('fcuconfig').length;
         localStorage.removeItem('fcuconfig');
         alert("Local Data removed!\nClose the page now or reload for a fresh start.\nIf you change anything on this page now, local data will automatically be restored.");
     }
