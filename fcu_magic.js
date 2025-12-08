@@ -488,7 +488,9 @@ function initTodoTable() {
 
     todotable = new DataTable('#todolist', {
         columns: [
-            { title: 'Title' },
+            { title: 'Title',
+                render: (data, type, row) => {let str = '<span><img src="img/'+(row[0]+' '+row[5]).replace(/\s+/g, '_').toLowerCase()+'.png"  onerror="this.src=\'img/placeholder.png\'" />' + data + "</span>"; return str;}
+             },
             { title: 'Objective' },
             { title: 'Points Earned' },
             { title: 'Time [hours]' },
@@ -540,7 +542,7 @@ function initTodoTable() {
             }
 
             // Update footer
-            api.column(4).footer().innerHTML =
+            api.column(3).footer().innerHTML =
                 'Todo: ' + total + ' / '+fcuTotalPoints+' pts, &nbsp; Done: ' + totalDone + ' / '+fcuTotalPoints+' pts';
         },
         stateSave: true,

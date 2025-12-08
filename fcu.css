@@ -1,9 +1,54 @@
+/* Variables */
+:root {
+  --general-border-radius: 5px;
+}
+
+/* FORM, COLORS */
+
+body {
+  background-color: #635a5a;
+  color: lightyellow;
+}
+
+table.fcuList { 
+    background-color: #8a8383;
+    border: 1px black solid;
+}
+
+.filter_container {
+    background-color: #756f6f;
+}
+
+table.fcuList tbody tr td:first-child {
+  /* This will style the titel column include the image */
+    white-space: nowrap;
+    text-align: left;
+}
+
+table.fcuList tbody tr td:first-child img {
+  /* This will style the titel column include the image */
+    vertical-align:middle;
+    height: 30px;
+    margin-right: 5px;
+}
+
+table.fcuList tfoot tr th:last-child {
+    text-align: right;
+}
+
+table td, table th {
+  border-right: 1px dotted darkslategray;
+}
+
+
+/* FUNCTION */
+
 .filter_container {
     text-align: left;
     overflow: hidden;
     padding-bottom: 10px;
-    border: 3px lightgray solid;
-    border-radius: 10px;
+    border: 2px goldenrod solid;
+    border-radius: var(--general-border-radius);
     margin-bottom: 10px;
     margin-left: auto;
     margin-right: auto;
@@ -136,11 +181,21 @@ body {
 
 table.fcuList { 
     border-collapse: separate; 
+    border-radius: var(--general-border-radius);
 }
 
 table.fcuList tr.highlight_done td.dt-search,
 #todolist tr:has(td>input:checked) {
-    background-color: lightgreen;
+    background-color: darkgreen;
+}
+
+table.fcuList tr td:first-child {
+    border-top-left-radius: var(--general-border-radius);
+    border-bottom-left-radius: var(--general-border-radius);
+}
+table.fcuList tr td:last-child {
+    border-top-right-radius: var(--general-border-radius);
+    border-bottom-right-radius: var(--general-border-radius);
 }
 
 table.fcuList tr.highlight_blue td {
@@ -150,14 +205,10 @@ table.fcuList tr.highlight_blue td {
 
 table.fcuList tr.highlight_blue td:first-child {
     border-left: 2px solid blue;
-    border-top-left-radius: 8px;
-    border-bottom-left-radius: 8px;
 }
 
 table.fcuList tr.highlight_blue td:last-child {
     border-right: 2px solid blue;
-    border-top-right-radius: 8px;
-    border-bottom-right-radius: 8px;
 }
 
 table.fcuList tr.highlight_purple td {
@@ -167,14 +218,10 @@ table.fcuList tr.highlight_purple td {
 
 table.fcuList tr.highlight_purple td:first-child {
     border-left: 2px solid purple;
-    border-top-left-radius: 8px;
-    border-bottom-left-radius: 8px;
 }
 
 table.fcuList tr.highlight_purple td:last-child {
     border-right: 2px solid purple;
-    border-top-right-radius: 8px;
-    border-bottom-right-radius: 8px;
 }
 
 table.fcuList tr.highlight_gold td {
@@ -184,12 +231,8 @@ table.fcuList tr.highlight_gold td {
 
 table.fcuList tr.highlight_gold td:first-child {
     border-left: 2px solid gold;
-    border-top-left-radius: 8px;
-    border-bottom-left-radius: 8px;
 }
 
 table.fcuList tr.highlight_gold td:last-child {
     border-right: 2px solid gold;
-    border-top-right-radius: 8px;
-    border-bottom-right-radius: 8px;
 }
