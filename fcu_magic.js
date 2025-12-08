@@ -391,7 +391,9 @@ var fcutable, todotable, todotable_innerhtml, todotable_teardown = false;
 function initFcuTable() {
     fcutable = new DataTable('#fculist', {
         columns: [
-            { title: 'Title' },
+            { title: 'Title',
+                render: (data, type, row) => {let str = '<span><img src="img/'+(row[0]+' '+row[5]).replace(/[\s-]+/g, '_').toLowerCase()+'.png"  onerror="console.log(\'missing img: \',this.src);this.src=\'img/placeholder.png\'" />' + data + "</span>"; return str;}
+             },
             { title: 'Objective' },
             { title: 'Points Earned' },
             { title: 'Time [hours]' },
@@ -489,7 +491,7 @@ function initTodoTable() {
     todotable = new DataTable('#todolist', {
         columns: [
             { title: 'Title',
-                render: (data, type, row) => {let str = '<span><img src="img/'+(row[0]+' '+row[5]).replace(/\s+/g, '_').toLowerCase()+'.png"  onerror="this.src=\'img/placeholder.png\'" />' + data + "</span>"; return str;}
+                render: (data, type, row) => {let str = '<span><img src="img/'+(row[0]+' '+row[5]).replace(/[\s-]+/g, '_').toLowerCase()+'.png"  onerror="console.log(\'missing img: \',this.src);this.src=\'img/placeholder.png\'" />' + data + "</span>"; return str;}
              },
             { title: 'Objective' },
             { title: 'Points Earned' },
